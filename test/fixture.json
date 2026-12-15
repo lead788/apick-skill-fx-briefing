@@ -1,0 +1,48 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {},
+  "mock": {
+    "/rest/exchange_rate": {
+      "month": "2026-09",
+      "rates": [
+        {
+          "currency": "USD",
+          "unit": 1,
+          "monthly_average": 1359
+        }
+      ],
+      "cost": 10
+    },
+    "/rest/loan_interest_rate": {
+      "rates": [
+        {
+          "term": "수은채 유통수익률 1개월",
+          "rate": 3.17
+        }
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "첫 통화": "USD",
+    "금리(%)": 3.17
+  },
+  "expectedRows": [
+    {
+      "기준월": "2026-09",
+      "첫 통화": "USD",
+      "첫 통화 월평균": "1,359",
+      "첫 금리 지표": "수은채 유통수익률 1개월",
+      "금리(%)": 3.17,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/exchange_rate",
+    "/rest/loan_interest_rate"
+  ],
+  "expectedFirstParams": {
+    "currency": "USD,JPY"
+  }
+}

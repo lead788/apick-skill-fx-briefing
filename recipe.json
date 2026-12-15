@@ -1,0 +1,70 @@
+{
+  "id": "apick-skill-fx-briefing",
+  "bin": "skill-fx-briefing",
+  "title": "환율·금리 아침 브리핑 스킬",
+  "description": "월평균 환율과 금리 지표를 한 번에 모아 아침 시장 브리핑 표를 만듭니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "currency",
+      "help": "통화 코드(쉼표 구분)",
+      "default": "USD,JPY"
+    }
+  ],
+  "steps": [
+    {
+      "id": "fx",
+      "endpoint": "/rest/exchange_rate",
+      "params": {
+        "currency": "{opt.currency}"
+      }
+    },
+    {
+      "id": "rate",
+      "endpoint": "/rest/loan_interest_rate",
+      "params": {}
+    }
+  ],
+  "columns": [
+    {
+      "name": "기준월",
+      "path": [
+        "month"
+      ],
+      "step": "fx"
+    },
+    {
+      "name": "첫 통화",
+      "path": [
+        "rates.0.currency"
+      ],
+      "step": "fx"
+    },
+    {
+      "name": "첫 통화 월평균",
+      "path": [
+        "rates.0.monthly_average"
+      ],
+      "step": "fx",
+      "fmt": "won"
+    },
+    {
+      "name": "첫 금리 지표",
+      "path": [
+        "rates.0.term"
+      ],
+      "step": "rate"
+    },
+    {
+      "name": "금리(%)",
+      "path": [
+        "rates.0.rate"
+      ],
+      "step": "rate"
+    }
+  ],
+  "noInputColumn": true
+}
